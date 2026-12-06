@@ -289,10 +289,11 @@ for TARGET in "${TARGETS[@]}"; do
   fi
 done
 
-# Automatic tag for release and hotfix (on the last target's tip; HEAD may not be
-# there when that target was merged in another worktree).
+# Automatic tag for release and hotfix, on the main branch's merge commit (not develop's,
+# which is merged last and carries unrelated work). Naming the branch rather than using
+# HEAD also works when main was merged in another worktree. See issue #20.
 if [ "$TYPE" = "release" ] || [ "$TYPE" = "hotfix" ]; then
-  if ! git tag -a "$NAME" -m "$FULL_MSG" "$LAST_TARGET"; then
+  if ! git tag -a "$NAME" -m "$FULL_MSG" "$MAIN_BRANCH"; then
     emit_error "tag_failed" "Tag '$NAME' already exists or could not be created."
   fi
   if [ "$JSON" = false ]; then

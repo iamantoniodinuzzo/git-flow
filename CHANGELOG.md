@@ -25,6 +25,7 @@ Those versions have no update check, so they cannot tell you this release exists
 - `install.sh` replaces any link to another copy of `gitconfig-aliases.ini` in your global `include.path`, so only one copy is ever active. `install.bat` now forwards its arguments (e.g. `--dev`).
 
 ### Fixed
+- `git finish` on `release`/`hotfix` now tags the merge commit on `main`/`master` instead of the one on `develop`, so the tag is reachable from `main` and a tag-triggered build no longer picks up unrelated `develop` work. Tags created by earlier versions are not moved. (#20)
 - `gitconfig-aliases.ini` no longer contains a `[user]` block (`name = Your Name`) that overrode the installer's global git identity.
 
 ## [0.7.1] - 2026-10-06
