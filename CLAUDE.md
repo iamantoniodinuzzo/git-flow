@@ -15,11 +15,9 @@ shellcheck scripts/*.sh
 
 **Install locally for testing:**
 ```bash
-mkdir -p ~/.git-scripts
-cp scripts/git-commit-script.sh ~/.git-scripts/git-commit.sh
-cp scripts/git-finish-script.sh ~/.git-scripts/git-finish.sh
-chmod +x ~/.git-scripts/*.sh  # macOS/Linux only
+bash install.sh --dev   # copies THIS working copy to ~/.git-scripts/, VERSION=dev, update notices off
 ```
+Plain `bash install.sh` installs the latest *release tag* through the managed clone at `~/.git-flow` instead (it won't see unreleased work).
 
 On Windows, scripts must run under Git Bash (not PowerShell). The aliases call `bash ~/.git-scripts/git-commit.sh`, so Git for Windows must be installed.
 
@@ -38,12 +36,13 @@ git finish
 ### Core Files
 
 - `scripts/git-commit-script.sh` — invoked by `git c` alias; opens the user's editor with a Conventional Commits template, validates the message, injects issue references, and commits; supports `-m`/`--body`/`--json` for non-interactive use
-- `scripts/git-finish-script.sh` — invoked by `git finish`; auto-generates a merge message from branch metadata and commit history, then merges, tags, and cleans up; supports `--yes`/`--json`
-- `scripts/git-start-script.sh` — invoked by `git start`; creates a typed branch from the correct base; supports `--json`
+- `scripts/git-finish-script.sh` — invoked by `git finish`; auto-generates a merge message from branch metadata and commit history, then merges, tags, and cleans up; supports `--yes`/`--json`/`--keep-worktree` (from a linked worktree it merges where each target is checked out and removes the worktree)
+- `scripts/git-start-script.sh` — invoked by `git start`; creates a typed branch from the correct base; supports `--json` and `--worktree [<path>]` (new linked worktree, main checkout untouched)
 - `scripts/git-publish-script.sh` — invoked by `git publish`; pushes current branch to origin; supports `--json`
-- `gitconfig-aliases.ini` — Git aliases installed to `~/.gitconfig`; defines `git start`, `git finish`, `git c`, `git publish`, `git sync`, `git st-flow`, `git init-flow`
+- `gitconfig-aliases.ini` — Git aliases installed to `~/.gitconfig`; defines `git start`, `git finish`, `git c`, `git publish`, `git sync`, `git st-flow`, `git init-flow`, `git update-flow`
 - `.claude/skills/git-workflow/SKILL.md` — Claude Code skill; AI-facing contract for all aliases. `install.sh` copies it to `~/.claude/skills/git-workflow/SKILL.md` so it is active globally in any repo using these aliases
-- Installation: run `bash install.sh` (or `.\install.bat` on Windows); copies scripts to `~/.git-scripts/`, links aliases, installs the skill
+- `scripts/git-update-script.sh` — invoked by `git update-flow` (and `--notify` from the other four scripts); looks up the latest release tag with `git ls-remote`, caches it in `~/.git-scripts/.update-cache` (refreshed in the background at most once per 24h), prints a one-line stderr notice when newer, and on `update-flow` fetches the tag into `~/.git-flow`, shows the CHANGELOG delta and re-runs that clone's `install.sh`. Silent for `dev` installs, `--json`, `CI`, and `gitflow.updatecheck=false`
+- Installation: run `bash install.sh` (or `.\install.bat` on Windows). By default it clones the latest release tag into `~/.git-flow` and installs from there (scripts → `~/.git-scripts/` plus a `VERSION` file, aliases linked from `~/.git-flow`, skill installed); `--dev` installs from the working copy instead. Releases are consumed by tag, so a tag must point at a commit on `main` and CHANGELOG.md must carry that version's section (shown by `update-flow`)
 
 ### Commit Workflow (`git c`)
 
