@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.8.0]
+## [0.8.0] - 2026-12-06
 
 ### Upgrading from 0.7.1 or older
 Those versions have no update check, so they cannot tell you this release exists. Reinstall **once** the old way (`git checkout main && git pull && bash install.sh`, or `.\install.bat` on Windows). From then on git-flow announces new releases and `git update-flow` installs them. (#23)
