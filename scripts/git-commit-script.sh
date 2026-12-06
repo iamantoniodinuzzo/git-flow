@@ -43,6 +43,9 @@ while [ $# -gt 0 ]; do
   esac
 done
 
+# One-line update notice on stderr (silent in --json); see git-update.sh --notify
+[ "$JSON" = true ] || [ ! -f "$HOME/.git-scripts/git-update.sh" ] || bash "$HOME/.git-scripts/git-update.sh" --notify || true
+
 if [ "$JSON" = true ] && [ -z "$MESSAGE" ]; then
   emit_error "json_requires_message" "--json requires -m <subject> (an editor cannot be opened in JSON mode)."
 fi

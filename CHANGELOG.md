@@ -7,11 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Upgrading from 0.7.1 or older
+Those versions have no update check, so they cannot tell you this release exists. Reinstall **once** the old way (`git checkout main && git pull && bash install.sh`, or `.\install.bat` on Windows). From then on git-flow announces new releases and `git update-flow` installs them. (#23)
+
 ### Added
+- Self-updating install (#23). `install.sh` now installs the latest release tag through a managed clone at `~/.git-flow` and records the installed version in `~/.git-scripts/VERSION`.
+- `git update-flow [--check] [--yes] [--json]` shows the CHANGELOG between the installed and latest release, asks `Install? [Y/n]` and reinstalls from the new tag. Error codes `network_failed`, `no_releases`, `fetch_failed`, `install_failed`, `not_managed`.
+- `git c`, `git start`, `git finish` and `git publish` print a one-line stderr notice when a newer release exists. The check is cached and refreshed in the background at most once every 24h; it is silent offline, with `--json`, in `dev` installs, when `CI` is set, and when `git config gitflow.updatecheck false`.
+- `bash install.sh --dev` installs from the working copy (version `dev`, no update notices) for contributors.
+- `.gitattributes` keeps `*.sh` and `*.ini` LF on checkout, so the managed clone works on Windows with `core.autocrlf=true`.
 - `git start <type> <name> --worktree [<path>]` creates the branch in a new linked worktree (default `../<repo-dir>_wt_<name>`) cut from `origin/<base>`, leaving the main checkout untouched; `--json` adds `worktree`. New error codes `worktree_path_exists`, `worktree_add_failed`, `fetch_failed`.
 - `git start` without `--worktree` inside a linked worktree fails with `in_linked_worktree` instead of a bare `checkout_failed`.
 - `git finish` run inside a linked worktree merges where each target is checked out, removes the worktree and deletes the branch (`worktree_removed` in `--json`); `--keep-worktree` opts out. New error code `target_worktree_dirty`.
 - Skill and docs: "Parallel work with worktrees" section.
+
+### Changed
+- `install.sh` replaces any link to another copy of `gitconfig-aliases.ini` in your global `include.path`, so only one copy is ever active. `install.bat` now forwards its arguments (e.g. `--dev`).
+
+### Fixed
+- `gitconfig-aliases.ini` no longer contains a `[user]` block (`name = Your Name`) that overrode the installer's global git identity.
 
 ## [0.7.1] - 2026-10-06
 

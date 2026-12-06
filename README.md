@@ -18,6 +18,7 @@ A lightweight GitFlow toolkit with Conventional Commits automation and interacti
 - **Clean GitFlow:** Ready-to-use aliases for starting and finishing features, bugfixes, releases, and hotfixes.
 - **CI/Automation Ready:** `git finish --yes` skips all interactive prompts for use in pipelines, AI agents, or scripts.
 - **Issue Integration:** Automatically extracts issue numbers from branch names (e.g., `feature/123_dark_mode` → `#123`).
+- **Self-updating:** Tells you when a new release is out and updates with `git update-flow`.
 
 ## Requirements
 
@@ -30,6 +31,14 @@ A lightweight GitFlow toolkit with Conventional Commits automation and interacti
 > **Windows note:** The scripts are executed via Git Bash. PowerShell alone is not sufficient — you must have Git for Windows installed, which bundles Git Bash.
 
 ## Installation
+
+> **Upgrading from 0.7.1 or older?** Those versions have no update check, so they will never tell you a newer release exists. Reinstall **once**, the old way, to switch on automatic updates:
+>
+> ```bash
+> cd <your git-flow clone> && git checkout main && git pull && bash install.sh   # Windows: .\install.bat
+> ```
+>
+> From then on git-flow announces new releases and `git update-flow` installs them.
 
 ### 1. Clone the repository
 
@@ -53,12 +62,21 @@ bash install.sh
 ```
 
 The script:
-- Copies the scripts to `~/.git-scripts/`
+- Fetches the latest **release tag** into a managed clone at `~/.git-flow` and installs from it — the clone you ran `install.sh` from is no longer needed
+- Copies the scripts to `~/.git-scripts/` and records the installed version in `~/.git-scripts/VERSION`
 - Sets executable permissions (macOS / Linux only)
-- Links `gitconfig-aliases.ini` to your `~/.gitconfig` via `include.path` — run it once and all future alias changes are picked up automatically
+- Links `~/.git-flow/gitconfig-aliases.ini` to your `~/.gitconfig` via `include.path` (any link to another copy of that file is replaced)
 - Installs a [Claude Code](https://claude.ai/code) skill to `~/.claude/skills/git-workflow/` so Claude can drive the git-flow commands in any repo
 
-> **Updating:** Re-run the same command any time after pulling changes to refresh the installed scripts and skill.
+> **Contributors:** `bash install.sh --dev` installs from your working copy instead (version `dev`, update notices off) so you can test unreleased changes.
+
+### Updating
+
+git-flow updates itself from GitHub releases:
+
+- `git c`, `git start`, `git finish` and `git publish` print a one-line notice on stderr when a newer release exists. The check runs in the background at most once a day, so commands never wait on the network; it stays silent offline, in `--json` mode, in `dev` installs and when `CI` is set.
+- `git update-flow` shows the changelog between your version and the latest, asks `Install? [Y/n]`, then reinstalls from the new tag. `--check` only reports, `--yes` skips the prompt, `--json` gives one machine-readable line.
+- Turn the notice off with `git config --global gitflow.updatecheck false`.
 
 ### 3. Set your editor
 

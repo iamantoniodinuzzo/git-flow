@@ -11,11 +11,11 @@ Thank you for your interest in improving `git-flow`! To maintain consistency and
 
 2. **Local Testing:**
    - Make your changes to the scripts in the `scripts/` directory.
-   - To test them locally, copy them to your `~/.git-scripts/` directory:
+   - To test them locally, install from your working copy:
      ```bash
-     cp scripts/git-commit-script.sh ~/.git-scripts/git-commit.sh
-     cp scripts/git-finish-script.sh ~/.git-scripts/git-finish.sh
+     bash install.sh --dev
      ```
+     This copies the scripts to `~/.git-scripts/`, links this clone's aliases and records version `dev` (no update notices). Plain `bash install.sh` goes back to the latest release.
    - Use a separate test repository to verify the behavior.
 
 ## Linting and Code Style
