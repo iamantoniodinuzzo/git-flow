@@ -18,5 +18,5 @@ if not exist "%BASH_EXE%" (
     exit /b 1
 )
 
-"%BASH_EXE%" "%~dp0install.sh"
+"%BASH_EXE%" "%~dp0install.sh" %*
 endlocal

@@ -16,7 +16,8 @@ The project is structured as a set of Bash scripts that are invoked via Git alia
 - `scripts/git-commit-script.sh`: Logic for `git c`. Opens an editor with a Conventional Commits template, validates the message, and commits.
 - `scripts/git-finish-script.sh`: Logic for `git finish`. Generates merge messages, handles multi-target merges (e.g., release to `main`/`master` and `develop`), creates tags, and cleans up branches.
 - `gitconfig-aliases.ini`: Defines the Git aliases that integrate these scripts into the user's `git` command.
-- `install.sh` / `install.bat`: Installation scripts that copy scripts to `~/.git-scripts/` and configure Git to include the aliases.
+- `scripts/git-update-script.sh`: Logic for `git update-flow` and the cached update notice the other scripts print.
+- `install.sh` / `install.bat`: Installation scripts. By default they install the latest release via a managed clone at `~/.git-flow`; `--dev` installs from the working copy. Either way scripts end up in `~/.git-scripts/` and Git is configured to include the aliases.
 
 ## Building and Running
 
@@ -26,6 +27,7 @@ Since this is a collection of shell scripts, there is no "build" step in the tra
 To install the toolkit locally:
 - **Windows:** `.\install.bat`
 - **macOS/Linux:** `bash install.sh`
+- **From your working copy (testing unreleased changes):** add `--dev`
 
 ### Testing & Linting
 - **Linting:** Use ShellCheck to lint the scripts.

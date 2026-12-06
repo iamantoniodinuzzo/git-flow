@@ -47,6 +47,9 @@ if [ -z "$NAME" ]; then
   emit_error "usage" "$USAGE. Example: git start feature 42_foo"
 fi
 
+# One-line update notice on stderr (silent in --json); see git-update.sh --notify
+[ "$JSON" = true ] || [ ! -f "$HOME/.git-scripts/git-update.sh" ] || bash "$HOME/.git-scripts/git-update.sh" --notify || true
+
 # Warn (non-fatal) when a feature/bugfix name lacks the <issue#>_ prefix that
 # git-commit.sh and git-finish.sh rely on for auto issue-ref detection (see
 # issue #11). Scoped to feature/bugfix only — release/hotfix/support use

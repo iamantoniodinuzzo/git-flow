@@ -27,6 +27,9 @@ for arg in "$@"; do
   esac
 done
 
+# One-line update notice on stderr (silent in --json); see git-update.sh --notify
+[ "$JSON" = true ] || [ ! -f "$HOME/.git-scripts/git-update.sh" ] || bash "$HOME/.git-scripts/git-update.sh" --notify || true
+
 # ─── Get current branch ─────────────────────────────────────────
 BRANCH=$(git symbolic-ref --short HEAD 2>/dev/null || echo "")
 if [ -z "$BRANCH" ]; then

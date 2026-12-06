@@ -41,6 +41,9 @@ for arg in "$@"; do
   esac
 done
 
+# One-line update notice on stderr (silent in --json); see git-update.sh --notify
+[ "$JSON" = true ] || [ ! -f "$HOME/.git-scripts/git-update.sh" ] || bash "$HOME/.git-scripts/git-update.sh" --notify || true
+
 # ─── Worktree helpers ────────────────────────────────────────────
 abs_dir() { (cd "$1" && pwd -P); }
 

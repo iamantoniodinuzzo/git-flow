@@ -1,0 +1,5 @@
+# Shell scripts must stay LF even where core.autocrlf=true (Windows), or bash chokes on "\r".
+# The managed clone at ~/.git-flow is checked out on user machines, so this matters there.
+*.sh  text eol=lf
+*.ini text eol=lf
+*.bat text eol=crlf

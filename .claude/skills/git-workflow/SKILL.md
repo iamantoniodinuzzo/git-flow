@@ -18,6 +18,20 @@ user-invocable: true
 | `publish` | `git publish [--json]` | `~/.git-scripts/git-publish.sh` — push current branch |
 | `st-flow` | `git st-flow` | Inline alias — list active flow branches |
 | `sync` | `git sync` | Inline alias — checkout develop + pull |
+| `update-flow` | `git update-flow [--check] [--yes\|-y] [--json]` | `~/.git-scripts/git-update.sh` — check for / install a newer git-flow release |
+
+### Update notices
+
+When a newer release exists, `git c`, `git start`, `git finish` and `git publish` print
+`git-flow X available (installed Y) — run: git update-flow` on **stderr** (never in `--json`
+mode, so JSON stdout stays clean). If you see it, tell the user and offer to update; do not
+update unprompted.
+
+- `git update-flow --check --json` → `{"status":"ok","installed":"0.8.0","latest":"0.9.0","update_available":true}`
+- `git update-flow --yes --json` installs it → `{"status":"ok","previous":"0.8.0","installed":"0.9.0","updated":true}`
+- Errors: `network_failed`, `no_releases`, `fetch_failed`, `install_failed`, `not_managed` (a `dev` install is not managed; updates are disabled).
+- Without `--yes`/`--json` it prompts `Install? [Y/n]`, so agents should always pass `--yes`.
+- Users can silence the notice with `git config --global gitflow.updatecheck false`.
 
 ---
 
